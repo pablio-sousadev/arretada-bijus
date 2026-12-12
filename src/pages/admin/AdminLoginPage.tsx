@@ -1,10 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Lock } from "lucide-react";
-import { motion } from "motion/react";
-import {
-  CactusMotif,
-  CangaceiroHatMotif,
-} from "../../components/BrandMotifs";
+import { m } from "motion/react";
 import { adminLogin, ApiError } from "../../lib/api";
 
 interface AdminLoginPageProps {
@@ -42,29 +38,26 @@ export function AdminLoginPage({
   };
 
   return (
-    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-10">
-      <CactusMotif className="pointer-events-none absolute -bottom-6 left-4 h-40 w-32 text-brand/10" />
-      <CangaceiroHatMotif className="pointer-events-none absolute right-6 top-8 h-24 w-44 text-earth/10" />
-
-      <motion.div
-        initial={{ opacity: 0, y: 16, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 0.42, ease: EASE_EXPO }}
-        className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_18px_40px_-20px_oklch(0.45_0.18_350/0.35)]"
+    <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
+      <m.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.25, ease: EASE_EXPO }}
+        className="w-full max-w-sm overflow-hidden rounded-3xl border border-line bg-surface shadow-sm"
       >
-        <div className="arretada-hero-bg px-6 py-6 text-center text-white">
+        <div className="border-b border-line bg-blush/55 px-6 py-5 text-center">
           <img
             src="/logo.jpg"
             alt="Logo Arretada Bijus"
-            width={68}
-            height={68}
-            className="mx-auto h-17 w-17 rounded-2xl border-2 border-white/60 bg-white object-contain p-1 shadow-md"
+            width={56}
+            height={56}
+            className="mx-auto h-14 w-14 rounded-2xl border border-brand/25 bg-surface object-contain p-1"
           />
-          <h1 className="mt-3 font-display text-2xl font-semibold text-white">
+          <h1 className="mt-3 text-xl font-bold tracking-tight text-earth">
             Painel da Loja
           </h1>
-          <p className="mt-1 text-xs text-white/90">
-            Atualize preços, fotos, disponibilidade e configurações pelo celular.
+          <p className="mt-1 text-xs text-muted">
+            Entre para atualizar preços, fotos, disponibilidade e configurações.
           </p>
         </div>
 
@@ -72,7 +65,7 @@ export function AdminLoginPage({
           <div>
             <label
               htmlFor="admin-email"
-              className="block text-xs font-semibold text-earth"
+              className="block text-xs font-bold text-earth"
             >
               E-mail
             </label>
@@ -81,17 +74,18 @@ export function AdminLoginPage({
               type="email"
               required
               autoComplete="email"
+              aria-invalid={error ? "true" : "false"}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="dona@arretadabijus.com"
-              className="mt-1 w-full rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:bg-surface"
+              className="mt-1 min-h-11 w-full rounded-xl border border-line bg-canvas/75 px-3.5 py-2.5 text-sm text-ink transition focus:border-brand focus:bg-surface"
             />
           </div>
 
           <div>
             <label
               htmlFor="admin-password"
-              className="block text-xs font-semibold text-earth"
+              className="block text-xs font-bold text-earth"
             >
               Senha
             </label>
@@ -100,45 +94,46 @@ export function AdminLoginPage({
               type="password"
               required
               autoComplete="current-password"
+              aria-invalid={error ? "true" : "false"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Digite sua senha"
-              className="mt-1 w-full rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:bg-surface"
+              className="mt-1 min-h-11 w-full rounded-xl border border-line bg-canvas/75 px-3.5 py-2.5 text-sm text-ink transition focus:border-brand focus:bg-surface"
             />
           </div>
 
           {error ? (
-            <motion.p
+            <m.p
               role="alert"
               initial={{ opacity: 0, y: -4 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.2 }}
-              className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-800"
+              transition={{ duration: 0.18 }}
+              className="rounded-xl border border-danger-line bg-danger-soft px-3.5 py-2.5 text-xs font-semibold text-danger-ink"
             >
               {error}
-            </motion.p>
+            </m.p>
           ) : null}
 
-          <motion.button
+          <m.button
             type="submit"
             whileTap={{ scale: 0.97 }}
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-hover disabled:opacity-60"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-bold text-on-brand shadow-xs transition hover:bg-brand-hover disabled:opacity-60"
           >
             <Lock className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? "Entrando..." : "Entrar no painel"}</span>
-          </motion.button>
+          </m.button>
 
           <button
             type="button"
             onClick={onBackToStore}
-            className="inline-flex w-full items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-muted transition hover:text-earth"
+            className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-xl text-xs font-bold text-muted transition hover:bg-blush/50 hover:text-earth"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Voltar para a vitrine</span>
           </button>
         </form>
-      </motion.div>
-    </div>
+      </m.div>
+    </main>
   );
 }

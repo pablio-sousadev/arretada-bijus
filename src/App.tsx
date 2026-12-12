@@ -1,10 +1,16 @@
 import { lazy, Suspense, useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "motion/react";
+import {
+  AnimatePresence,
+  domMax,
+  LazyMotion,
+  m,
+  MotionConfig,
+} from "motion/react";
 import { StorefrontPage } from "./pages/StorefrontPage";
 
 const AdminDashboardPage = lazy(() =>
-  import("./pages/admin/AdminDashboardPage").then((m) => ({
-    default: m.AdminDashboardPage,
+  import("./pages/admin/AdminDashboardPage").then((mod) => ({
+    default: mod.AdminDashboardPage,
   })),
 );
 
@@ -35,37 +41,39 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <AnimatePresence mode="wait">
-        {inAdmin ? (
-          <motion.div
-            key="admin"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -6 }}
-            transition={{ duration: 0.24, ease: EASE_QUINT }}
-          >
-            <Suspense
-              fallback={
-                <div className="flex min-h-dvh items-center justify-center text-sm text-muted">
-                  Carregando painel...
-                </div>
-              }
+      <LazyMotion features={domMax} strict>
+        <AnimatePresence mode="wait">
+          {inAdmin ? (
+            <m.div
+              key="admin"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.22, ease: EASE_QUINT }}
             >
-              <AdminDashboardPage onBackToStore={() => navigate("/")} />
-            </Suspense>
-          </motion.div>
-        ) : (
-          <motion.div
-            key="storefront"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22, ease: EASE_QUINT }}
-          >
-            <StorefrontPage onNavigateAdmin={() => navigate("/admin")} />
-          </motion.div>
-        )}
-      </AnimatePresence>
+              <Suspense
+                fallback={
+                  <main className="flex min-h-dvh items-center justify-center text-sm text-muted">
+                    Carregando painel...
+                  </main>
+                }
+              >
+                <AdminDashboardPage onBackToStore={() => navigate("/")} />
+              </Suspense>
+            </m.div>
+          ) : (
+            <m.div
+              key="storefront"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2, ease: EASE_QUINT }}
+            >
+              <StorefrontPage onNavigateAdmin={() => navigate("/admin")} />
+            </m.div>
+          )}
+        </AnimatePresence>
+      </LazyMotion>
     </MotionConfig>
   );
 }

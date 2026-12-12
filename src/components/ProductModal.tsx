@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
-import { formatPriceCents, type Product } from "../../shared/contracts";
+import type { Product } from "../../shared/contracts";
+import { formatPriceCents } from "../../shared/format";
 import { formatTagLabel } from "../lib/bag";
 import { ModalDialog } from "./ModalDialog";
 
@@ -63,7 +64,7 @@ export function ProductModal({
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="font-display text-2xl font-semibold text-earth">
+            <p className="font-display text-2xl font-bold text-earth">
               {formatPriceCents(product.price_cents)}
             </p>
             {product.tags.length > 0 ? (
@@ -71,7 +72,7 @@ export function ProductModal({
                 {product.tags.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-blush px-2.5 py-1 text-xs font-semibold text-earth"
+                    className="rounded-full bg-blush px-3 py-1 text-xs font-bold text-earth"
                   >
                     {formatTagLabel(tag)}
                   </span>
@@ -88,7 +89,7 @@ export function ProductModal({
 
           {product.variations.length > 0 ? (
             <fieldset className="space-y-2">
-              <legend className="text-sm font-semibold text-earth">
+              <legend className="text-sm font-bold text-earth">
                 Escolha a opção *
               </legend>
               <div className="flex flex-wrap gap-2">
@@ -103,9 +104,9 @@ export function ProductModal({
                         setSelectedVariation(option);
                         setVariationError(false);
                       }}
-                      className={`rounded-xl border px-3.5 py-2 text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand ${
+                      className={`min-h-11 rounded-xl border px-4 py-2 text-sm font-semibold transition ${
                         active
-                          ? "border-brand bg-brand text-white shadow-xs"
+                          ? "border-brand bg-brand text-on-brand shadow-xs"
                           : "border-line bg-canvas text-ink hover:border-brand/50 hover:bg-blush/50"
                       }`}
                     >
@@ -115,7 +116,7 @@ export function ProductModal({
                 })}
               </div>
               {variationError ? (
-                <p role="alert" className="text-xs font-medium text-red-700">
+                <p role="alert" className="text-xs font-semibold text-danger-ink">
                   Selecione uma opção antes de colocar na sacolinha.
                 </p>
               ) : null}
@@ -128,18 +129,18 @@ export function ProductModal({
                 type="button"
                 onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                 aria-label="Diminuir quantidade"
-                className="flex h-10 w-10 items-center justify-center text-earth transition hover:bg-blush"
+                className="flex h-11 w-11 items-center justify-center rounded-l-xl text-earth transition hover:bg-blush"
               >
                 <Minus className="h-4 w-4" aria-hidden="true" />
               </button>
-              <span className="min-w-8 text-center text-sm font-semibold text-ink">
+              <span className="min-w-8 text-center text-sm font-bold text-ink">
                 {quantity}
               </span>
               <button
                 type="button"
                 onClick={() => setQuantity((q) => q + 1)}
                 aria-label="Aumentar quantidade"
-                className="flex h-10 w-10 items-center justify-center text-earth transition hover:bg-blush"
+                className="flex h-11 w-11 items-center justify-center rounded-r-xl text-earth transition hover:bg-blush"
               >
                 <Plus className="h-4 w-4" aria-hidden="true" />
               </button>
@@ -148,7 +149,7 @@ export function ProductModal({
             <button
               type="button"
               onClick={handleConfirm}
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-bold text-on-brand shadow-xs transition hover:bg-brand-hover"
             >
               <ShoppingBag className="h-4 w-4" aria-hidden="true" />
               <span>

@@ -11,12 +11,9 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import {
-  formatPriceCents,
-  type CatalogResponse,
-  type Product,
-} from "../../shared/contracts";
+import { AnimatePresence, m } from "motion/react";
+import type { CatalogResponse, Product } from "../../shared/contracts";
+import { formatPriceCents } from "../../shared/format";
 import {
   buildWhatsAppOrderMessage,
   buildWhatsAppUrl,
@@ -229,7 +226,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
 
   if (error || !catalog) {
     return (
-      <div className="flex min-h-dvh items-center justify-center px-4">
+      <main className="flex min-h-dvh items-center justify-center px-4">
         <div className="max-w-sm rounded-3xl border border-line bg-surface p-6 text-center shadow-md">
           <img
             src="/logo.jpg"
@@ -238,7 +235,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
             height={64}
             className="mx-auto h-16 w-16 rounded-2xl border border-line object-contain p-1"
           />
-          <h1 className="mt-4 font-display text-xl font-semibold text-earth">
+          <h1 className="mt-4 font-display text-xl font-bold text-earth">
             Ops, a vitrine demorou a abrir
           </h1>
           <p className="mt-1.5 text-sm text-muted">
@@ -247,12 +244,12 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
           <button
             type="button"
             onClick={() => void loadCatalog()}
-            className="mt-5 rounded-xl bg-brand px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-hover"
+            className="mt-5 min-h-11 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-on-brand transition hover:bg-brand-hover"
           >
             Tentar novamente
           </button>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -260,6 +257,13 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
 
   return (
     <div className="min-h-dvh pb-24 md:pb-0">
+      <a
+        href="#vitrine"
+        className="visually-hidden fixed left-4 top-3 z-50 rounded-xl bg-cocoa px-4 py-2.5 text-sm font-bold text-on-brand shadow-lg"
+      >
+        Pular para a vitrine
+      </a>
+
       <Header
         settings={settings}
         bagCount={bagCount}
@@ -268,59 +272,58 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
       />
 
       <main className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
-        {/* Committed Arretada Brand Hero with regional sertanejo motifs & entrance choreography */}
-        <motion.section
+        {/* Committed Arretada Brand Hero */}
+        <m.section
           initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, ease: EASE_EXPO }}
-          className="arretada-hero-bg relative overflow-hidden rounded-[2rem] border border-brand/30 px-5 py-6 text-white shadow-[0_18px_40px_-20px_oklch(0.45_0.22_350/0.55)] sm:px-8 sm:py-8"
+          transition={{ duration: 0.48, ease: EASE_EXPO }}
+          className="arretada-hero-bg relative overflow-hidden rounded-[2rem] border border-brand/30 px-5 py-6 text-on-brand shadow-[0_18px_40px_-20px_oklch(0.45_0.22_350/0.55)] sm:px-8 sm:py-8"
         >
-          {/* Regional decorative watermark silhouettes echoing logo.jpg */}
-          <CangaceiroHatMotif className="pointer-events-none absolute -right-4 -top-3 h-24 w-44 text-white/12 sm:right-6 sm:top-2 sm:h-28 sm:w-52" />
-          <CactusMotif className="pointer-events-none absolute -bottom-3 right-3 h-28 w-24 text-white/12 sm:right-40 sm:h-36 sm:w-28" />
+          <CangaceiroHatMotif className="pointer-events-none absolute -right-4 -top-3 h-24 w-44 text-on-brand/12 sm:right-6 sm:top-2 sm:h-28 sm:w-52" />
+          <CactusMotif className="pointer-events-none absolute -bottom-3 right-3 h-28 w-24 text-on-brand/12 sm:right-40 sm:h-36 sm:w-28" />
           <StarMotif className="animate-twinkle pointer-events-none absolute left-6 top-4 h-3.5 w-3.5 text-gold/80" />
-          <StarMotif className="animate-twinkle-delay pointer-events-none absolute bottom-5 left-1/2 h-3 w-3 text-white/60" />
+          <StarMotif className="animate-twinkle-delay pointer-events-none absolute bottom-5 left-1/2 h-3 w-3 text-on-brand/60" />
 
           <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
             <div className="max-w-xl">
-              <motion.p
+              <m.p
                 initial={{ opacity: 0, y: 8 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.38, delay: 0.06, ease: EASE_QUINT }}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/15 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] text-white backdrop-blur-xs"
+                transition={{ duration: 0.36, delay: 0.05, ease: EASE_QUINT }}
+                className="inline-flex items-center gap-1.5 rounded-full border border-on-brand/25 bg-cocoa/25 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.12em] text-on-brand"
               >
                 <StarMotif className="h-3 w-3 text-gold" />
                 <span>Curimatá-PI · Bijus, Makes, Acessórios & Bolsas</span>
-              </motion.p>
+              </m.p>
 
-              <motion.h1
+              <m.h1
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.44, delay: 0.12, ease: EASE_EXPO }}
-                className="mt-3 font-display text-2xl font-semibold leading-[1.14] text-white sm:text-4xl"
+                transition={{ duration: 0.42, delay: 0.11, ease: EASE_EXPO }}
+                className="mt-3 font-display text-2xl font-bold leading-[1.12] text-on-brand sm:text-4xl"
               >
                 Muito mais que um nome, é personalidade!
-              </motion.h1>
+              </m.h1>
 
-              <motion.p
+              <m.p
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.18, ease: EASE_QUINT }}
-                className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/90 sm:text-sm"
+                transition={{ duration: 0.4, delay: 0.17, ease: EASE_QUINT }}
+                className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-on-brand/92 sm:text-sm"
               >
                 <span className="inline-flex items-center gap-1.5">
                   <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   {settings.opening_hours}
                 </span>
-              </motion.p>
+              </m.p>
 
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.42, delay: 0.24, ease: EASE_QUINT }}
+                transition={{ duration: 0.4, delay: 0.22, ease: EASE_QUINT }}
                 className="mt-4 flex flex-wrap items-center gap-2.5"
               >
-                <motion.button
+                <m.button
                   type="button"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
@@ -328,17 +331,17 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                     setCategoryId(null);
                     setQuickChip((prev) => (prev === "under30" ? "all" : "under30"));
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold shadow-sm transition sm:text-sm ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-bold shadow-sm transition sm:text-sm ${
                     quickChip === "under30"
-                      ? "bg-cocoa text-white"
+                      ? "bg-cocoa text-on-brand"
                       : "bg-surface text-earth hover:bg-blush"
                   }`}
                 >
                   <Sparkles className="h-4 w-4 text-brand" aria-hidden="true" />
                   <span>Achadinhos até R$ 30</span>
-                </motion.button>
+                </m.button>
 
-                <motion.button
+                <m.button
                   type="button"
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
@@ -346,26 +349,25 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                     setCategoryId(null);
                     setQuickChip((prev) => (prev === "aco-inox" ? "all" : "aco-inox"));
                   }}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold backdrop-blur-xs transition sm:text-sm ${
+                  className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-bold transition sm:text-sm ${
                     quickChip === "aco-inox"
-                      ? "border-gold bg-cocoa text-white"
-                      : "border-white/35 bg-white/15 text-white hover:bg-white/25"
+                      ? "border-gold bg-cocoa text-on-brand"
+                      : "border-on-brand/40 bg-cocoa/20 text-on-brand hover:bg-cocoa/35"
                   }`}
                 >
                   <Gem className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
                   <span>Aço Inox</span>
-                </motion.button>
-              </motion.div>
+                </m.button>
+              </m.div>
             </div>
 
-            {/* Boutique seal badge showcasing the actual Arretada logo */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.9 }}
+            <m.div
+              initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.5, delay: 0.16, ease: EASE_EXPO }}
+              transition={{ duration: 0.46, delay: 0.14, ease: EASE_EXPO }}
               className="hidden shrink-0 md:flex"
             >
-              <div className="animate-gentle-float relative rounded-3xl border-2 border-dashed border-white/45 bg-white/95 p-3 shadow-xl">
+              <div className="animate-gentle-float relative rounded-3xl border-2 border-dashed border-on-brand/45 bg-surface p-3 shadow-xl">
                 <img
                   src="/logo.jpg"
                   alt={`Selo ${settings.store_name}`}
@@ -377,21 +379,21 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                   Av. Barão do Paraim
                 </span>
               </div>
-            </motion.div>
+            </m.div>
           </div>
-        </motion.section>
+        </m.section>
 
         <SertaoStitchDivider className="my-5" />
 
-        {/* Search + categories + quick chips with sliding shared-layout pills */}
+        {/* Search + categories + quick chips */}
         <section
           aria-label="Filtros da vitrine"
-          className="space-y-3.5 rounded-3xl border border-line/90 bg-surface/85 p-4 shadow-[0_8px_28px_-18px_oklch(0.45_0.16_350/0.25)] backdrop-blur-xs sm:p-5"
+          className="space-y-3.5 rounded-3xl border border-line bg-surface p-4 shadow-[0_8px_28px_-18px_oklch(0.45_0.16_350/0.25)] sm:p-5"
         >
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="relative flex-1 sm:max-w-sm">
               <Search
-                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand/75"
+                className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-brand"
                 aria-hidden="true"
               />
               <input
@@ -400,21 +402,21 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Buscar brinco, gloss, escova, bolsa..."
                 aria-label="Buscar produtos"
-                className="w-full rounded-2xl border border-line bg-canvas/75 py-2.5 pl-10 pr-9 text-sm text-ink outline-none transition placeholder:text-muted/80 focus:border-brand focus:bg-surface"
+                className="min-h-11 w-full rounded-2xl border border-line bg-canvas/75 py-2.5 pl-10 pr-11 text-sm text-ink transition placeholder:text-muted/85 focus:border-brand focus:bg-surface"
               />
               {query ? (
                 <button
                   type="button"
                   onClick={() => setQuery("")}
                   aria-label="Limpar busca"
-                  className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted hover:bg-blush hover:text-earth"
+                  className="absolute right-0 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-2xl text-muted hover:text-earth"
                 >
-                  <X className="h-3.5 w-3.5" aria-hidden="true" />
+                  <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               ) : null}
             </div>
 
-            <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto pb-0.5">
+            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
               {QUICK_CHIPS.map((chip) => {
                 const active = quickChip === chip.id;
                 return (
@@ -423,16 +425,16 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => setQuickChip(chip.id)}
-                    className={`relative shrink-0 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                    className={`relative min-h-11 shrink-0 rounded-full border px-4 py-2 text-xs font-bold transition-colors ${
                       active
-                        ? "border-transparent text-white"
+                        ? "border-transparent text-on-brand"
                         : "border-line bg-canvas/75 text-earth hover:border-brand/40 hover:bg-blush"
                     }`}
                   >
                     {active ? (
-                      <motion.span
+                      <m.span
                         layoutId="quick-chip-pill"
-                        transition={{ duration: 0.26, ease: EASE_EXPO }}
+                        transition={{ duration: 0.25, ease: EASE_EXPO }}
                         className="absolute inset-0 rounded-full bg-earth"
                       />
                     ) : null}
@@ -451,16 +453,16 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
               type="button"
               aria-pressed={categoryId === null}
               onClick={() => setCategoryId(null)}
-              className={`relative shrink-0 rounded-2xl border px-4 py-2 text-sm font-semibold transition-colors ${
+              className={`relative min-h-11 shrink-0 rounded-2xl border px-4 py-2 text-sm font-bold transition-colors ${
                 categoryId === null
-                  ? "border-transparent text-white"
+                  ? "border-transparent text-on-brand"
                   : "border-line bg-canvas/70 text-earth hover:border-brand/40 hover:bg-blush"
               }`}
             >
               {categoryId === null ? (
-                <motion.span
+                <m.span
                   layoutId="category-pill"
-                  transition={{ duration: 0.28, ease: EASE_EXPO }}
+                  transition={{ duration: 0.26, ease: EASE_EXPO }}
                   className="absolute inset-0 rounded-2xl bg-brand shadow-xs"
                 />
               ) : null}
@@ -477,16 +479,16 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategoryId(cat.id)}
-                  className={`relative shrink-0 rounded-2xl border px-4 py-2 text-sm font-semibold transition-colors ${
+                  className={`relative min-h-11 shrink-0 rounded-2xl border px-4 py-2 text-sm font-bold transition-colors ${
                     active
-                      ? "border-transparent text-white"
+                      ? "border-transparent text-on-brand"
                       : "border-line bg-canvas/70 text-earth hover:border-brand/40 hover:bg-blush"
                   }`}
                 >
                   {active ? (
-                    <motion.span
+                    <m.span
                       layoutId="category-pill"
-                      transition={{ duration: 0.28, ease: EASE_EXPO }}
+                      transition={{ duration: 0.26, ease: EASE_EXPO }}
                       className="absolute inset-0 rounded-2xl bg-brand shadow-xs"
                     />
                   ) : null}
@@ -497,15 +499,22 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
           </nav>
         </section>
 
-        {/* Product grid */}
-        <section aria-label="Produtos disponíveis" className="mt-5">
-          <div className="mb-3.5 flex items-center justify-between text-xs font-medium text-earth-soft">
-            <span>
-              {filteredProducts.length}{" "}
+        {/* Product grid with semantic h2 heading */}
+        <section
+          id="vitrine"
+          aria-labelledby="vitrine-heading"
+          className="mt-5 scroll-mt-24"
+        >
+          <div className="mb-3.5 flex items-center justify-between gap-2">
+            <h2
+              id="vitrine-heading"
+              className="text-xs font-bold uppercase tracking-wider text-earth-soft"
+            >
+              Vitrine · {filteredProducts.length}{" "}
               {filteredProducts.length === 1
-                ? "peça encontrada"
-                : "peças encontradas"}
-            </span>
+                ? "peça disponível"
+                : "peças disponíveis"}
+            </h2>
             {categoryId !== null || quickChip !== "all" || query ? (
               <button
                 type="button"
@@ -514,7 +523,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                   setQuickChip("all");
                   setQuery("");
                 }}
-                className="font-semibold text-brand underline-offset-2 hover:underline"
+                className="min-h-11 px-2 text-xs font-bold text-brand underline-offset-2 hover:underline"
               >
                 Limpar filtros
               </button>
@@ -522,14 +531,14 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
           </div>
 
           {filteredProducts.length === 0 ? (
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.26, ease: EASE_QUINT }}
-              className="rounded-3xl border border-dashed border-earth/30 bg-surface/90 px-6 py-12 text-center"
+              transition={{ duration: 0.24, ease: EASE_QUINT }}
+              className="rounded-3xl border border-dashed border-earth/30 bg-surface px-6 py-12 text-center"
             >
               <CactusMotif className="mx-auto h-12 w-10 text-brand/60" />
-              <p className="mt-2 font-display text-lg font-semibold text-earth">
+              <p className="mt-2 font-display text-lg font-bold text-earth">
                 Nenhuma peça encontrada com esse filtro
               </p>
               <p className="mt-1 text-sm text-muted">
@@ -542,11 +551,11 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                   setQuickChip("all");
                   setQuery("");
                 }}
-                className="mt-4 rounded-xl bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-hover"
+                className="mt-4 min-h-11 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-on-brand transition hover:bg-brand-hover"
               >
                 Ver todo o catálogo
               </button>
-            </motion.div>
+            </m.div>
           ) : (
             <div className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
               {filteredProducts.map((product, index) => (
@@ -566,8 +575,8 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
 
       {/* Rich Cangaceiro Cocoa-Brown Boutique Footer */}
       <footer className="relative mt-16 overflow-hidden border-t-4 border-brand bg-cocoa text-blush">
-        <CactusMotif className="pointer-events-none absolute -right-2 bottom-0 h-32 w-28 text-white/6" />
-        <CangaceiroHatMotif className="pointer-events-none absolute left-6 top-2 h-16 w-28 text-white/6" />
+        <CactusMotif className="pointer-events-none absolute -right-2 bottom-0 h-32 w-28 text-on-brand/6" />
+        <CangaceiroHatMotif className="pointer-events-none absolute left-6 top-2 h-16 w-28 text-on-brand/6" />
 
         <div className="relative z-10 mx-auto max-w-6xl px-4 py-9 sm:px-6">
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -578,10 +587,10 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                 width={52}
                 height={52}
                 loading="lazy"
-                className="h-13 w-13 shrink-0 rounded-2xl border border-white/25 bg-white object-contain p-0.5"
+                className="h-13 w-13 shrink-0 rounded-2xl border border-on-brand/25 bg-surface object-contain p-0.5"
               />
-              <div className="space-y-1.5 text-xs text-blush/85">
-                <p className="font-display text-lg font-semibold text-white">
+              <div className="space-y-1.5 text-xs text-blush/90">
+                <p className="font-display text-lg font-bold text-on-brand">
                   {settings.store_name}
                 </p>
                 <p className="flex items-center gap-1.5">
@@ -600,7 +609,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
                 href="https://www.instagram.com/arretadabijus/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 font-semibold text-white shadow-xs transition hover:bg-brand-hover"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand px-4 py-2.5 font-bold text-on-brand shadow-xs transition hover:bg-brand-hover"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>@arretadabijus</span>
@@ -609,7 +618,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
               <button
                 type="button"
                 onClick={onNavigateAdmin}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-4 py-2 font-medium text-blush transition hover:border-white/50 hover:bg-white/20"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-on-brand/30 bg-on-brand/10 px-4 py-2.5 font-semibold text-blush transition hover:border-on-brand/55 hover:bg-on-brand/20"
               >
                 <Lock className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Área da loja</span>
@@ -622,14 +631,14 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
       {/* Animated item-added toast */}
       <AnimatePresence>
         {toast ? (
-          <motion.div
+          <m.div
             key={toast.id}
             role="status"
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             transition={{ duration: 0.24, ease: EASE_EXPO }}
-            className="fixed bottom-20 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center gap-3 rounded-2xl border border-brand/25 bg-cocoa px-3.5 py-2.5 text-white shadow-xl md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
+            className="fixed bottom-20 left-1/2 z-30 flex w-[calc(100%-2rem)] max-w-sm -translate-x-1/2 items-center gap-3 rounded-2xl border border-brand/25 bg-cocoa px-3.5 py-2.5 text-on-brand shadow-xl md:bottom-6 md:left-auto md:right-6 md:translate-x-0"
           >
             <img
               src={toast.imageUrl}
@@ -639,41 +648,41 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
               className="h-10 w-10 shrink-0 rounded-xl object-cover"
             />
             <div className="min-w-0 flex-1">
-              <p className="flex items-center gap-1 text-[11px] font-semibold text-gold">
+              <p className="flex items-center gap-1 text-[11px] font-bold text-gold">
                 <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
                 Adicionado à sacolinha
               </p>
-              <p className="truncate text-xs font-medium text-white">
+              <p className="truncate text-xs font-medium text-on-brand">
                 {toast.name}
               </p>
             </div>
             <button
               type="button"
               onClick={handleOpenBag}
-              className="shrink-0 rounded-xl bg-brand px-3 py-1.5 text-xs font-bold text-white transition hover:bg-brand-hover"
+              className="min-h-11 shrink-0 rounded-xl bg-brand px-3.5 py-2 text-xs font-bold text-on-brand transition hover:bg-brand-hover"
             >
               Ver
             </button>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
 
-      {/* Mobile floating bag bar with smooth slide-up entry */}
+      {/* Mobile floating bag bar */}
       <AnimatePresence>
         {bagCount > 0 ? (
-          <motion.div
+          <m.div
             initial={{ y: 80, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             exit={{ y: 80, opacity: 0 }}
             transition={{ duration: 0.28, ease: EASE_EXPO }}
             className="fixed inset-x-0 bottom-0 z-20 border-t border-brand/25 bg-surface/95 px-4 py-3 backdrop-blur-md md:hidden"
           >
-            <motion.button
+            <m.button
               type="button"
               whileTap={{ scale: 0.98 }}
               onClick={handleOpenBag}
               aria-label={`Abrir sacolinha com ${bagCount} ${bagCount === 1 ? "item" : "itens"}, total ${formatPriceCents(bagTotalCents)}`}
-              className="flex w-full items-center justify-between rounded-2xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-md"
+              className="flex min-h-12 w-full items-center justify-between rounded-2xl bg-brand px-4 py-3 text-sm font-bold text-on-brand shadow-md"
             >
               <span className="inline-flex items-center gap-2">
                 <ShoppingBag className="h-4 w-4" aria-hidden="true" />
@@ -684,8 +693,8 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
               <span className="font-display text-base">
                 {formatPriceCents(bagTotalCents)} · Ver
               </span>
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         ) : null}
       </AnimatePresence>
 

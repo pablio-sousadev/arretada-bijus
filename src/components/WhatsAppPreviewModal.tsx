@@ -53,7 +53,7 @@ export function WhatsAppPreviewModal({
           </div>
         ) : null}
 
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50/80 p-4">
+        <div className="rounded-2xl border border-success-line bg-success-soft p-4">
           <pre className="whitespace-pre-wrap font-sans text-sm leading-relaxed text-ink">
             {message}
           </pre>
@@ -63,11 +63,11 @@ export function WhatsAppPreviewModal({
           <button
             type="button"
             onClick={handleCopy}
-            className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-sm font-semibold text-earth transition hover:border-brand hover:bg-blush"
+            className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-line bg-canvas px-4 py-3 text-sm font-bold text-earth transition hover:border-brand hover:bg-blush"
           >
             {copied ? (
               <>
-                <Check className="h-4 w-4 text-whatsapp" aria-hidden="true" />
+                <Check className="h-4 w-4 text-success" aria-hidden="true" />
                 <span>Mensagem copiada</span>
               </>
             ) : (
@@ -83,7 +83,7 @@ export function WhatsAppPreviewModal({
               href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-3 text-sm font-semibold text-white transition hover:bg-whatsapp-hover"
+              className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-whatsapp px-4 py-3 text-sm font-bold text-on-brand transition hover:bg-whatsapp-hover"
             >
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
               <span>Abrir WhatsApp</span>

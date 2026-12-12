@@ -146,11 +146,11 @@ export function ModalDialog({
     >
       {open ? (
         <div className="flex max-h-[92dvh] flex-col md:max-h-dvh">
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-blush/45 px-5 py-4 backdrop-blur-sm">
-            <div className="min-w-0">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-blush/55 px-5 py-3.5">
+            <div className="min-w-0 py-0.5">
               <h2
                 id={titleId}
-                className="font-display text-xl font-semibold tracking-tight text-earth"
+                className="font-display text-xl font-bold tracking-tight text-earth"
               >
                 {title}
               </h2>
@@ -162,7 +162,7 @@ export function ModalDialog({
               type="button"
               onClick={() => void animatedClose()}
               aria-label="Fechar janela"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-brand/50 hover:bg-blush active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-brand/50 hover:bg-blush active:scale-95"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

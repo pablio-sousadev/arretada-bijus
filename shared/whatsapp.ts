@@ -1,4 +1,4 @@
-import { formatPriceCents } from "./contracts";
+import { formatPriceCents } from "./format";
 
 export interface WhatsAppOrderItem {
   name: string;

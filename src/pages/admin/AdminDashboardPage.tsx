@@ -9,14 +9,14 @@ import {
   Settings,
   Trash2,
 } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
-import {
-  formatPriceCents,
-  type Category,
-  type CreateProductInput,
-  type Product,
-  type StoreSettings,
+import { AnimatePresence, m } from "motion/react";
+import type {
+  Category,
+  CreateProductInput,
+  Product,
+  StoreSettings,
 } from "../../../shared/contracts";
+import { formatPriceCents } from "../../../shared/format";
 import {
   adminLogout,
   ApiError,
@@ -189,9 +189,9 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
 
   if (authStatus === "checking") {
     return (
-      <div className="flex min-h-dvh items-center justify-center text-sm text-muted">
+      <main className="flex min-h-dvh items-center justify-center text-sm text-muted">
         Verificando acesso ao painel...
-      </div>
+      </main>
     );
   }
 
@@ -212,21 +212,21 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
 
   return (
     <div className="min-h-dvh pb-12">
-      <header className="sticky top-0 z-20 border-b border-line bg-surface/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface/94 backdrop-blur-md">
+        <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <img
               src="/logo.jpg"
               alt="Logo Arretada Bijus"
               width={40}
               height={40}
-              className="h-10 w-10 shrink-0 rounded-xl border border-brand/25 bg-white object-contain p-0.5"
+              className="h-10 w-10 shrink-0 rounded-xl border border-brand/25 bg-surface object-contain p-0.5"
             />
             <div className="min-w-0">
-              <h1 className="truncate font-display text-lg font-semibold text-earth">
+              <h1 className="truncate text-base font-bold text-earth sm:text-lg">
                 Painel Arretada
               </h1>
-              <p className="truncate text-[11px] text-muted">{adminEmail}</p>
+              <p className="truncate text-xs text-muted">{adminEmail}</p>
             </div>
           </div>
 
@@ -234,17 +234,17 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             <button
               type="button"
               onClick={onBackToStore}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-blush/60 px-3 py-2 text-xs font-semibold text-earth transition hover:border-brand hover:bg-blush-strong"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-blush/60 px-3.5 py-2 text-xs font-bold text-earth transition hover:border-brand hover:bg-blush-strong"
             >
-              <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
               <span className="hidden sm:inline">Ver loja</span>
             </button>
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:border-red-300 hover:text-red-700"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-surface px-3.5 py-2 text-xs font-bold text-muted transition hover:border-danger-line hover:text-danger-ink"
             >
-              <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+              <LogOut className="h-4 w-4" aria-hidden="true" />
               <span>Sair</span>
             </button>
           </div>
@@ -252,20 +252,21 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 pt-5 sm:px-6">
-        {/* Tabs with sliding layoutId indicator */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="inline-flex rounded-2xl border border-line bg-surface p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setTab("products")}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                tab === "products" ? "text-white" : "text-earth hover:bg-blush/60"
+              className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                tab === "products"
+                  ? "text-on-brand"
+                  : "text-earth hover:bg-blush/60"
               }`}
             >
               {tab === "products" ? (
-                <motion.span
+                <m.span
                   layoutId="admin-tab-pill"
-                  transition={{ duration: 0.25, ease: EASE_EXPO }}
+                  transition={{ duration: 0.22, ease: EASE_EXPO }}
                   className="absolute inset-0 rounded-xl bg-brand"
                 />
               ) : null}
@@ -278,14 +279,16 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             <button
               type="button"
               onClick={() => setTab("settings")}
-              className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
-                tab === "settings" ? "text-white" : "text-earth hover:bg-blush/60"
+              className={`relative inline-flex min-h-11 items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-bold transition-colors sm:text-sm ${
+                tab === "settings"
+                  ? "text-on-brand"
+                  : "text-earth hover:bg-blush/60"
               }`}
             >
               {tab === "settings" ? (
-                <motion.span
+                <m.span
                   layoutId="admin-tab-pill"
-                  transition={{ duration: 0.25, ease: EASE_EXPO }}
+                  transition={{ duration: 0.22, ease: EASE_EXPO }}
                   className="absolute inset-0 rounded-xl bg-brand"
                 />
               ) : null}
@@ -295,26 +298,25 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
           </div>
 
           {tab === "products" ? (
-            <motion.button
+            <m.button
               type="button"
-              whileHover={{ scale: 1.02 }}
-              whileTap={{ scale: 0.96 }}
+              whileTap={{ scale: 0.97 }}
               onClick={() => {
                 setEditingProduct(null);
                 setModalOpen(true);
               }}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition hover:bg-brand-hover sm:text-sm"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-xl bg-brand px-4 py-2.5 text-xs font-bold text-on-brand shadow-xs transition hover:bg-brand-hover sm:text-sm"
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Novo produto</span>
-            </motion.button>
+            </m.button>
           ) : null}
         </div>
 
         {error ? (
           <p
             role="alert"
-            className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-800"
+            className="mt-4 rounded-2xl border border-danger-line bg-danger-soft px-4 py-3 text-xs font-semibold text-danger-ink"
           >
             {error}
           </p>
@@ -330,27 +332,28 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             ))}
           </div>
         ) : tab === "settings" && settings ? (
-          <motion.div
+          <m.div
             key="settings-panel"
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, ease: EASE_EXPO }}
+            transition={{ duration: 0.2, ease: EASE_EXPO }}
             className="mt-5"
           >
             <StoreSettingsForm
               settings={settings}
               onUpdated={(next) => setSettings(next)}
             />
-          </motion.div>
+          </m.div>
         ) : (
-          <motion.div
+          <m.div
             key="products-panel"
-            initial={{ opacity: 0, y: 8 }}
+            initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.24, ease: EASE_EXPO }}
+            transition={{ duration: 0.2, ease: EASE_EXPO }}
             className="mt-5 space-y-4"
           >
-            {/* Filters */}
+            <h2 className="visually-hidden">Lista de produtos cadastrados</h2>
+
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <div className="relative flex-1">
                 <Search
@@ -363,7 +366,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                   onChange={(e) => setSearch(e.target.value)}
                   placeholder="Buscar peça no painel..."
                   aria-label="Buscar peça no painel"
-                  className="w-full rounded-xl border border-line bg-surface py-2.5 pl-10 pr-3 text-sm text-ink outline-none focus:border-brand"
+                  className="min-h-11 w-full rounded-xl border border-line bg-surface py-2.5 pl-10 pr-3 text-sm text-ink focus:border-brand"
                 />
               </div>
 
@@ -376,7 +379,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                       e.target.value ? Number(e.target.value) : null,
                     )
                   }
-                  className="rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-earth outline-none focus:border-brand"
+                  className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-bold text-earth focus:border-brand"
                 >
                   <option value="">Todas categorias</option>
                   {categories.map((cat) => (
@@ -394,7 +397,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                       e.target.value as "all" | "available" | "soldout",
                     )
                   }
-                  className="rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-earth outline-none focus:border-brand"
+                  className="min-h-11 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-bold text-earth focus:border-brand"
                 >
                   <option value="all">Todos status</option>
                   <option value="available">Disponíveis</option>
@@ -403,10 +406,9 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
               </div>
             </div>
 
-            {/* Product rows */}
             {filteredProducts.length === 0 ? (
               <div className="rounded-3xl border border-line bg-surface px-6 py-10 text-center">
-                <p className="font-display text-lg font-semibold text-earth">
+                <p className="text-base font-bold text-earth">
                   Nenhum produto nessa lista
                 </p>
                 <p className="mt-1 text-xs text-muted">
@@ -419,13 +421,13 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                   {filteredProducts.map((product) => {
                     const isConfirming = confirmDeleteId === product.id;
                     return (
-                      <motion.li
+                      <m.li
                         key={product.id}
                         layout="position"
-                        initial={{ opacity: 0, y: 10 }}
+                        initial={{ opacity: 0, y: 8 }}
                         animate={{ opacity: product.is_available ? 1 : 0.78, y: 0 }}
-                        exit={{ opacity: 0, scale: 0.96 }}
-                        transition={{ duration: 0.22, ease: EASE_EXPO }}
+                        exit={{ opacity: 0, scale: 0.97 }}
+                        transition={{ duration: 0.2, ease: EASE_EXPO }}
                         className="rounded-2xl border border-line bg-surface p-3.5 shadow-xs"
                       >
                         <div className="flex items-center gap-3">
@@ -439,12 +441,12 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                           />
 
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-semibold text-ink">
+                            <p className="truncate text-sm font-bold text-ink">
                               {product.name}
                             </p>
                             <p className="mt-0.5 text-xs text-muted">
                               {categoryMap.get(product.category_id) ?? "Loja"} ·{" "}
-                              <strong className="font-semibold text-earth">
+                              <strong className="font-bold text-earth">
                                 {formatPriceCents(product.price_cents)}
                               </strong>
                               {product.variations.length > 0
@@ -453,7 +455,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                             </p>
                           </div>
 
-                          {/* 1-tap availability switch with sliding thumb */}
+                          {/* 1-tap availability switch >= 44px height */}
                           <button
                             type="button"
                             role="switch"
@@ -461,24 +463,24 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                             aria-label={`Disponibilidade de ${product.name}`}
                             disabled={togglingId === product.id}
                             onClick={() => void handleToggleAvailability(product)}
-                            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                            className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-3 py-2 text-xs font-bold transition-colors ${
                               product.is_available
-                                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                                ? "border-success-line bg-success-soft text-success-ink"
                                 : "border-line bg-canvas text-muted"
                             }`}
                           >
                             <span
                               className={`flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
                                 product.is_available
-                                  ? "justify-end bg-whatsapp"
-                                  : "justify-start bg-muted/35"
+                                  ? "justify-end bg-success"
+                                  : "justify-start bg-muted/40"
                               }`}
                               aria-hidden="true"
                             >
-                              <motion.span
+                              <m.span
                                 layout
-                                transition={{ duration: 0.2, ease: EASE_EXPO }}
-                                className="h-3 w-3 rounded-full bg-white shadow-xs"
+                                transition={{ duration: 0.18, ease: EASE_EXPO }}
+                                className="h-3 w-3 rounded-full bg-surface shadow-xs"
                               />
                             </span>
                             <span>
@@ -489,21 +491,21 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
 
                         <div className="mt-3 flex items-center justify-end gap-2 border-t border-line/70 pt-2.5">
                           {isConfirming ? (
-                            <div className="flex items-center gap-2 text-xs">
-                              <span className="font-medium text-red-800">
+                            <div className="flex flex-wrap items-center gap-2 text-xs">
+                              <span className="font-bold text-danger-ink">
                                 Excluir esta peça?
                               </span>
                               <button
                                 type="button"
                                 onClick={() => void handleDeleteProduct(product.id)}
-                                className="rounded-lg bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
+                                className="min-h-11 rounded-xl bg-danger px-4 py-2 font-bold text-on-brand hover:bg-danger-hover"
                               >
                                 Sim, excluir
                               </button>
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(null)}
-                                className="rounded-lg border border-line px-2.5 py-1 font-semibold text-muted"
+                                className="min-h-11 rounded-xl border border-line px-3.5 py-2 font-bold text-muted"
                               >
                                 Cancelar
                               </button>
@@ -516,7 +518,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                                   setEditingProduct(product);
                                   setModalOpen(true);
                                 }}
-                                className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-earth hover:border-brand hover:bg-blush"
+                                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 py-2 text-xs font-bold text-earth hover:border-brand hover:bg-blush"
                               >
                                 <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Editar</span>
@@ -524,7 +526,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                               <button
                                 type="button"
                                 onClick={() => setConfirmDeleteId(product.id)}
-                                className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-muted hover:border-red-300 hover:text-red-700"
+                                className="inline-flex min-h-11 items-center gap-1.5 rounded-xl border border-line bg-canvas px-3.5 py-2 text-xs font-bold text-muted hover:border-danger-line hover:text-danger-ink"
                               >
                                 <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
                                 <span>Excluir</span>
@@ -532,13 +534,13 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
                             </>
                           )}
                         </div>
-                      </motion.li>
+                      </m.li>
                     );
                   })}
                 </AnimatePresence>
               </ul>
             )}
-          </motion.div>
+          </m.div>
         )}
       </main>
 

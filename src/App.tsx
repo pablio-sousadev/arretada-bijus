@@ -69,7 +69,7 @@ export function App() {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2, ease: EASE_QUINT }}
             >
-              <StorefrontPage onNavigateAdmin={() => navigate("/admin")} />
+              <StorefrontPage />
             </m.div>
           )}
         </AnimatePresence>

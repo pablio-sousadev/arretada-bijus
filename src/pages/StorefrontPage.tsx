@@ -4,7 +4,6 @@ import {
   Clock,
   ExternalLink,
   Gem,
-  Lock,
   MapPin,
   Search,
   ShoppingBag,
@@ -45,10 +44,6 @@ import {
   type QuickChip,
 } from "../lib/bag";
 
-interface StorefrontPageProps {
-  onNavigateAdmin: () => void;
-}
-
 const QUICK_CHIPS: { id: QuickChip; label: string }[] = [
   { id: "all", label: "Tudo" },
   { id: "under30", label: "Até R$ 30" },
@@ -59,7 +54,7 @@ const QUICK_CHIPS: { id: QuickChip; label: string }[] = [
 const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const EASE_QUINT: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
+export function StorefrontPage() {
   const [catalog, setCatalog] = useState<CatalogResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -256,7 +251,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
   const { settings, categories } = catalog;
 
   return (
-    <div className="min-h-dvh pb-24 md:pb-0">
+    <div className="flex min-h-dvh flex-col">
       <a
         href="#vitrine"
         className="visually-hidden fixed left-4 top-3 z-50 rounded-xl bg-cocoa px-4 py-2.5 text-sm font-bold text-on-brand shadow-lg"
@@ -271,7 +266,7 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
         onOpenBag={handleOpenBag}
       />
 
-      <main className="mx-auto max-w-6xl px-4 pt-5 sm:px-6">
+      <main className="mx-auto w-full max-w-6xl flex-1 px-4 pt-5 sm:px-6">
         {/* Committed Arretada Brand Hero */}
         <m.section
           initial={{ opacity: 0, y: 14 }}
@@ -367,13 +362,14 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
               transition={{ duration: 0.46, delay: 0.14, ease: EASE_EXPO }}
               className="hidden shrink-0 md:flex"
             >
-              <div className="animate-gentle-float relative rounded-3xl border-2 border-dashed border-on-brand/45 bg-surface p-3 shadow-xl">
+              <div className="animate-gentle-float relative rounded-3xl border-2 border-dashed border-on-brand/45 bg-surface p-2.5 shadow-xl">
                 <img
                   src="/logo.jpg"
                   alt={`Selo ${settings.store_name}`}
-                  width={120}
-                  height={120}
-                  className="h-28 w-28 rounded-2xl object-contain"
+                  width={144}
+                  height={144}
+                  fetchPriority="high"
+                  className="h-32 w-32 rounded-2xl object-contain"
                 />
                 <span className="mt-1.5 block text-center text-[10px] font-bold uppercase tracking-[0.16em] text-earth">
                   Av. Barão do Paraim
@@ -573,56 +569,57 @@ export function StorefrontPage({ onNavigateAdmin }: StorefrontPageProps) {
         </section>
       </main>
 
-      {/* Rich Cangaceiro Cocoa-Brown Boutique Footer */}
-      <footer className="relative mt-16 overflow-hidden border-t-4 border-brand bg-cocoa text-blush">
+      {/* Rich Cangaceiro Cocoa-Brown Boutique Footer (flush to bottom, absorbs mobile bag bar clearance inside) */}
+      <footer
+        className={`relative mt-14 overflow-hidden border-t-4 border-brand bg-cocoa text-blush ${
+          bagCount > 0 ? "pb-24 md:pb-0" : ""
+        }`}
+      >
         <CactusMotif className="pointer-events-none absolute -right-2 bottom-0 h-32 w-28 text-on-brand/6" />
         <CangaceiroHatMotif className="pointer-events-none absolute left-6 top-2 h-16 w-28 text-on-brand/6" />
 
-        <div className="relative z-10 mx-auto max-w-6xl px-4 py-9 sm:px-6">
-          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+        <div className="relative z-10 mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-9">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3.5">
               <img
                 src="/logo.jpg"
                 alt={`Logo ${settings.store_name}`}
-                width={52}
-                height={52}
+                width={56}
+                height={56}
                 loading="lazy"
-                className="h-13 w-13 shrink-0 rounded-2xl border border-on-brand/25 bg-surface object-contain p-0.5"
+                className="h-14 w-14 shrink-0 rounded-2xl border border-on-brand/25 bg-surface object-contain p-0.5"
               />
-              <div className="space-y-1.5 text-xs text-blush/90">
-                <p className="font-display text-lg font-bold text-on-brand">
+              <div className="min-w-0 space-y-1.5 text-xs text-blush/90">
+                <p className="font-display text-lg font-bold leading-tight text-on-brand">
                   {settings.store_name}
                 </p>
-                <p className="flex items-center gap-1.5">
-                  <MapPin className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
-                  {settings.address}
+                <p className="flex items-start gap-1.5 leading-snug">
+                  <MapPin
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-brand"
+                    aria-hidden="true"
+                  />
+                  <span>{settings.address}</span>
                 </p>
-                <p className="flex items-center gap-1.5">
-                  <Clock className="h-3.5 w-3.5 text-gold" aria-hidden="true" />
-                  {settings.opening_hours}
+                <p className="flex items-start gap-1.5 leading-snug">
+                  <Clock
+                    className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gold"
+                    aria-hidden="true"
+                  />
+                  <span>{settings.opening_hours}</span>
                 </p>
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-xs">
+            <div className="flex items-center sm:shrink-0">
               <a
                 href="https://www.instagram.com/arretadabijus/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand px-4 py-2.5 font-bold text-on-brand shadow-xs transition hover:bg-brand-hover"
+                className="inline-flex min-h-11 w-full items-center justify-center gap-1.5 rounded-full bg-brand px-5 py-2.5 text-xs font-bold text-on-brand shadow-xs transition hover:bg-brand-hover sm:w-auto"
               >
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>@arretadabijus</span>
+                <span>Seguir @arretadabijus</span>
               </a>
-
-              <button
-                type="button"
-                onClick={onNavigateAdmin}
-                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-on-brand/30 bg-on-brand/10 px-4 py-2.5 font-semibold text-blush transition hover:border-on-brand/55 hover:bg-on-brand/20"
-              >
-                <Lock className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Área da loja</span>
-              </button>
             </div>
           </div>
         </div>

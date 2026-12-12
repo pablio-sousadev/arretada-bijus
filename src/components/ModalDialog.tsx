@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, type ReactNode } from "react";
 import { X } from "lucide-react";
 
 interface ModalDialogProps {
@@ -9,6 +9,36 @@ interface ModalDialogProps {
   subtitle?: string;
   variant?: "center" | "drawer";
   children: ReactNode;
+}
+
+let cachedDisplayTransition: boolean | undefined;
+
+function canTransitionDisplay(): boolean {
+  if (cachedDisplayTransition !== undefined) return cachedDisplayTransition;
+  if (
+    typeof window === "undefined" ||
+    !window.CSS?.supports?.("transition-behavior", "allow-discrete") ||
+    !document.body
+  ) {
+    return false;
+  }
+  const probe = document.createElement("div");
+  probe.style.cssText =
+    "transition: display 1s allow-discrete !important; display: block;";
+  document.body.appendChild(probe);
+  void getComputedStyle(probe).display;
+  probe.style.display = "none";
+  cachedDisplayTransition = getComputedStyle(probe).display === "block";
+  probe.remove();
+  return cachedDisplayTransition;
+}
+
+function supportsTopLayerExit(): boolean {
+  return Boolean(
+    typeof window !== "undefined" &&
+      window.CSS?.supports?.("overlay", "auto") &&
+      canTransitionDisplay(),
+  );
 }
 
 export function ModalDialog({
@@ -22,25 +52,55 @@ export function ModalDialog({
 }: ModalDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
+  const animatedClose = useCallback(async () => {
+    const dialog = dialogRef.current;
+    if (!dialog || !dialog.open) return;
+
+    if (!supportsTopLayerExit()) {
+      dialog.setAttribute("data-closing", "");
+      const animations = dialog.getAnimations({ subtree: true });
+      if (animations.length > 0) {
+        await Promise.race([
+          Promise.allSettled(animations.map((a) => a.finished)),
+          new Promise((r) => window.setTimeout(r, 320)),
+        ]);
+      }
+      if (!dialog.hasAttribute("data-closing")) return;
+      dialog.removeAttribute("data-closing");
+    }
+
+    dialog.close();
+  }, []);
+
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     if (open && !dialog.open) {
+      dialog.removeAttribute("data-closing");
       dialog.showModal();
     } else if (!open && dialog.open) {
-      dialog.close();
+      void animatedClose();
     }
-  }, [open]);
+  }, [open, animatedClose]);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) return;
 
     const handleClose = () => {
+      dialog.removeAttribute("data-closing");
       if (open) onClose();
     };
+    const handleCancel = (event: Event) => {
+      if (!supportsTopLayerExit()) {
+        event.preventDefault();
+        void animatedClose();
+      }
+    };
+
     dialog.addEventListener("close", handleClose);
+    dialog.addEventListener("cancel", handleCancel);
 
     // Fallback for browsers without native closedby="any" support (e.g., Safari)
     const supportsClosedBy =
@@ -55,7 +115,7 @@ export function ModalDialog({
         event.clientY <= rect.top + rect.height &&
         rect.left <= event.clientX &&
         event.clientX <= rect.left + rect.width;
-      if (!inside) dialog.close();
+      if (!inside) void animatedClose();
     };
 
     if (!supportsClosedBy) {
@@ -64,11 +124,12 @@ export function ModalDialog({
 
     return () => {
       dialog.removeEventListener("close", handleClose);
+      dialog.removeEventListener("cancel", handleCancel);
       if (!supportsClosedBy) {
         dialog.removeEventListener("click", handleBackdropClick);
       }
     };
-  }, [open, onClose]);
+  }, [open, onClose, animatedClose]);
 
   const panelClasses =
     variant === "drawer"
@@ -78,13 +139,14 @@ export function ModalDialog({
   return (
     <dialog
       ref={dialogRef}
+      data-variant={variant}
       aria-labelledby={titleId}
       className={panelClasses}
       {...({ closedby: "any" } as Record<string, string>)}
     >
       {open ? (
         <div className="flex max-h-[92dvh] flex-col md:max-h-dvh">
-          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-surface/95 px-5 py-4 backdrop-blur-sm">
+          <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-b border-line bg-blush/45 px-5 py-4 backdrop-blur-sm">
             <div className="min-w-0">
               <h2
                 id={titleId}
@@ -98,9 +160,9 @@ export function ModalDialog({
             </div>
             <button
               type="button"
-              onClick={() => dialogRef.current?.close()}
+              onClick={() => void animatedClose()}
               aria-label="Fechar janela"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-ink transition hover:border-brand/40 hover:bg-blush focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-line bg-surface text-ink transition hover:border-brand/50 hover:bg-blush active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand"
             >
               <X className="h-4 w-4" aria-hidden="true" />
             </button>

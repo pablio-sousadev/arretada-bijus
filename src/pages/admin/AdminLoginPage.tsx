@@ -1,11 +1,18 @@
 import { useState, type FormEvent } from "react";
 import { ArrowLeft, Lock } from "lucide-react";
+import { motion } from "motion/react";
+import {
+  CactusMotif,
+  CangaceiroHatMotif,
+} from "../../components/BrandMotifs";
 import { adminLogin, ApiError } from "../../lib/api";
 
 interface AdminLoginPageProps {
   onSuccess: (email: string) => void;
   onBackToStore: () => void;
 }
+
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
 export function AdminLoginPage({
   onSuccess,
@@ -35,25 +42,33 @@ export function AdminLoginPage({
   };
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-canvas px-4 py-10">
-      <div className="w-full max-w-sm rounded-3xl border border-line bg-surface p-6 shadow-sm sm:p-7">
-        <div className="flex flex-col items-center text-center">
+    <div className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-4 py-10">
+      <CactusMotif className="pointer-events-none absolute -bottom-6 left-4 h-40 w-32 text-brand/10" />
+      <CangaceiroHatMotif className="pointer-events-none absolute right-6 top-8 h-24 w-44 text-earth/10" />
+
+      <motion.div
+        initial={{ opacity: 0, y: 16, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        transition={{ duration: 0.42, ease: EASE_EXPO }}
+        className="relative z-10 w-full max-w-sm overflow-hidden rounded-3xl border border-line bg-surface shadow-[0_18px_40px_-20px_oklch(0.45_0.18_350/0.35)]"
+      >
+        <div className="arretada-hero-bg px-6 py-6 text-center text-white">
           <img
             src="/logo.jpg"
             alt="Logo Arretada Bijus"
-            width={64}
-            height={64}
-            className="h-16 w-16 rounded-2xl border border-line bg-white object-contain p-1"
+            width={68}
+            height={68}
+            className="mx-auto h-17 w-17 rounded-2xl border-2 border-white/60 bg-white object-contain p-1 shadow-md"
           />
-          <h1 className="mt-4 font-display text-2xl font-semibold text-earth">
+          <h1 className="mt-3 font-display text-2xl font-semibold text-white">
             Painel da Loja
           </h1>
-          <p className="mt-1 text-xs text-muted">
-            Entre para atualizar preços, fotos, disponibilidade e configurações.
+          <p className="mt-1 text-xs text-white/90">
+            Atualize preços, fotos, disponibilidade e configurações pelo celular.
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-4 p-6">
           <div>
             <label
               htmlFor="admin-email"
@@ -69,7 +84,7 @@ export function AdminLoginPage({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="dona@arretadabijus.com"
-              className="mt-1 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand"
+              className="mt-1 w-full rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:bg-surface"
             />
           </div>
 
@@ -88,38 +103,42 @@ export function AdminLoginPage({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Digite sua senha"
-              className="mt-1 w-full rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand"
+              className="mt-1 w-full rounded-xl border border-line bg-canvas/70 px-3.5 py-2.5 text-sm text-ink outline-none transition focus:border-brand focus:bg-surface"
             />
           </div>
 
           {error ? (
-            <p
+            <motion.p
               role="alert"
+              initial={{ opacity: 0, y: -4 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.2 }}
               className="rounded-xl border border-red-200 bg-red-50 px-3 py-2 text-xs font-medium text-red-800"
             >
               {error}
-            </p>
+            </motion.p>
           ) : null}
 
-          <button
+          <motion.button
             type="submit"
+            whileTap={{ scale: 0.97 }}
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-hover disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white shadow-xs transition hover:bg-brand-hover disabled:opacity-60"
           >
             <Lock className="h-4 w-4" aria-hidden="true" />
             <span>{submitting ? "Entrando..." : "Entrar no painel"}</span>
+          </motion.button>
+
+          <button
+            type="button"
+            onClick={onBackToStore}
+            className="inline-flex w-full items-center justify-center gap-1.5 pt-1 text-xs font-semibold text-muted transition hover:text-earth"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Voltar para a vitrine</span>
           </button>
         </form>
-
-        <button
-          type="button"
-          onClick={onBackToStore}
-          className="mt-5 inline-flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-muted transition hover:text-earth"
-        >
-          <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
-          <span>Voltar para a vitrine</span>
-        </button>
-      </div>
+      </motion.div>
     </div>
   );
 }

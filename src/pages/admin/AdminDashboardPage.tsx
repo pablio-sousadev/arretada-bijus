@@ -9,6 +9,7 @@ import {
   Settings,
   Trash2,
 } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import {
   formatPriceCents,
   type Category,
@@ -35,6 +36,8 @@ interface AdminDashboardPageProps {
   onBackToStore: () => void;
 }
 
+const EASE_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
+
 export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
   const [authStatus, setAuthStatus] = useState<"checking" | "guest" | "auth">(
     "checking",
@@ -49,9 +52,9 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
   const [error, setError] = useState<string | null>(null);
 
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState<"all" | "available" | "soldout">(
-    "all",
-  );
+  const [statusFilter, setStatusFilter] = useState<
+    "all" | "available" | "soldout"
+  >("all");
   const [categoryFilter, setCategoryFilter] = useState<number | null>(null);
 
   const [modalOpen, setModalOpen] = useState(false);
@@ -112,7 +115,9 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
     return products.filter((p) => {
       if (statusFilter === "available" && !p.is_available) return false;
       if (statusFilter === "soldout" && p.is_available) return false;
-      if (categoryFilter !== null && p.category_id !== categoryFilter) return false;
+      if (categoryFilter !== null && p.category_id !== categoryFilter) {
+        return false;
+      }
       if (q && !p.name.toLowerCase().includes(q)) return false;
       return true;
     });
@@ -133,10 +138,11 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
         prev.map((p) => (p.id === product.id ? res.product : p)),
       );
     } catch (err) {
-      // Rollback on failure
       setProducts((prev) =>
         prev.map((p) =>
-          p.id === product.id ? { ...p, is_available: product.is_available } : p,
+          p.id === product.id
+            ? { ...p, is_available: product.is_available }
+            : p,
         ),
       );
       setError(
@@ -183,7 +189,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
 
   if (authStatus === "checking") {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-canvas text-sm text-muted">
+      <div className="flex min-h-dvh items-center justify-center text-sm text-muted">
         Verificando acesso ao painel...
       </div>
     );
@@ -205,8 +211,8 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
   const availableCount = products.filter((p) => p.is_available).length;
 
   return (
-    <div className="min-h-dvh bg-canvas pb-12">
-      <header className="sticky top-0 z-20 border-b border-line bg-surface/95 backdrop-blur-md">
+    <div className="min-h-dvh pb-12">
+      <header className="sticky top-0 z-20 border-b border-line bg-surface/92 backdrop-blur-md">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
           <div className="flex min-w-0 items-center gap-2.5">
             <img
@@ -214,7 +220,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
               alt="Logo Arretada Bijus"
               width={40}
               height={40}
-              className="h-10 w-10 shrink-0 rounded-xl border border-line bg-white object-contain p-0.5"
+              className="h-10 w-10 shrink-0 rounded-xl border border-brand/25 bg-white object-contain p-0.5"
             />
             <div className="min-w-0">
               <h1 className="truncate font-display text-lg font-semibold text-earth">
@@ -228,7 +234,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             <button
               type="button"
               onClick={onBackToStore}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 py-2 text-xs font-semibold text-earth hover:border-brand hover:bg-blush"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-blush/60 px-3 py-2 text-xs font-semibold text-earth transition hover:border-brand hover:bg-blush-strong"
             >
               <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
               <span className="hidden sm:inline">Ver loja</span>
@@ -236,7 +242,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             <button
               type="button"
               onClick={() => void handleLogout()}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-canvas px-3 py-2 text-xs font-semibold text-muted hover:border-red-300 hover:text-red-700"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-line bg-surface px-3 py-2 text-xs font-semibold text-muted transition hover:border-red-300 hover:text-red-700"
             >
               <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Sair</span>
@@ -246,40 +252,53 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
       </header>
 
       <main className="mx-auto max-w-4xl px-4 pt-5 sm:px-6">
-        {/* Tabs */}
+        {/* Tabs with sliding layoutId indicator */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="inline-flex rounded-2xl border border-line bg-surface p-1">
+          <div className="inline-flex rounded-2xl border border-line bg-surface p-1 shadow-xs">
             <button
               type="button"
               onClick={() => setTab("products")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-                tab === "products"
-                  ? "bg-brand text-white"
-                  : "text-earth hover:bg-blush/60"
+              className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                tab === "products" ? "text-white" : "text-earth hover:bg-blush/60"
               }`}
             >
-              <Package className="h-4 w-4" aria-hidden="true" />
-              <span>
+              {tab === "products" ? (
+                <motion.span
+                  layoutId="admin-tab-pill"
+                  transition={{ duration: 0.25, ease: EASE_EXPO }}
+                  className="absolute inset-0 rounded-xl bg-brand"
+                />
+              ) : null}
+              <Package className="relative z-10 h-4 w-4" aria-hidden="true" />
+              <span className="relative z-10">
                 Produtos ({availableCount}/{products.length})
               </span>
             </button>
+
             <button
               type="button"
               onClick={() => setTab("settings")}
-              className={`inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition sm:text-sm ${
-                tab === "settings"
-                  ? "bg-brand text-white"
-                  : "text-earth hover:bg-blush/60"
+              className={`relative inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-xs font-semibold transition-colors sm:text-sm ${
+                tab === "settings" ? "text-white" : "text-earth hover:bg-blush/60"
               }`}
             >
-              <Settings className="h-4 w-4" aria-hidden="true" />
-              <span>Configurações</span>
+              {tab === "settings" ? (
+                <motion.span
+                  layoutId="admin-tab-pill"
+                  transition={{ duration: 0.25, ease: EASE_EXPO }}
+                  className="absolute inset-0 rounded-xl bg-brand"
+                />
+              ) : null}
+              <Settings className="relative z-10 h-4 w-4" aria-hidden="true" />
+              <span className="relative z-10">Configurações</span>
             </button>
           </div>
 
           {tab === "products" ? (
-            <button
+            <motion.button
               type="button"
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.96 }}
               onClick={() => {
                 setEditingProduct(null);
                 setModalOpen(true);
@@ -288,7 +307,7 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             >
               <Plus className="h-4 w-4" aria-hidden="true" />
               <span>Novo produto</span>
-            </button>
+            </motion.button>
           ) : null}
         </div>
 
@@ -306,19 +325,31 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
             {Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
-                className="h-20 animate-pulse rounded-2xl bg-blush/60"
+                className="h-20 animate-pulse rounded-2xl bg-surface/80"
               />
             ))}
           </div>
         ) : tab === "settings" && settings ? (
-          <div className="mt-5">
+          <motion.div
+            key="settings-panel"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: EASE_EXPO }}
+            className="mt-5"
+          >
             <StoreSettingsForm
               settings={settings}
               onUpdated={(next) => setSettings(next)}
             />
-          </div>
+          </motion.div>
         ) : (
-          <div className="mt-5 space-y-4">
+          <motion.div
+            key="products-panel"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.24, ease: EASE_EXPO }}
+            className="mt-5 space-y-4"
+          >
             {/* Filters */}
             <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
               <div className="relative flex-1">
@@ -384,119 +415,130 @@ export function AdminDashboardPage({ onBackToStore }: AdminDashboardPageProps) {
               </div>
             ) : (
               <ul className="space-y-2.5">
-                {filteredProducts.map((product) => {
-                  const isConfirming = confirmDeleteId === product.id;
-                  return (
-                    <li
-                      key={product.id}
-                      className={`rounded-2xl border bg-surface p-3.5 transition ${
-                        product.is_available
-                          ? "border-line"
-                          : "border-line/70 opacity-75"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <img
-                          src={product.image_url}
-                          alt={product.name}
-                          width={56}
-                          height={56}
-                          loading="lazy"
-                          className="h-14 w-14 shrink-0 rounded-xl border border-line object-cover"
-                        />
+                <AnimatePresence initial={false}>
+                  {filteredProducts.map((product) => {
+                    const isConfirming = confirmDeleteId === product.id;
+                    return (
+                      <motion.li
+                        key={product.id}
+                        layout="position"
+                        initial={{ opacity: 0, y: 10 }}
+                        animate={{ opacity: product.is_available ? 1 : 0.78, y: 0 }}
+                        exit={{ opacity: 0, scale: 0.96 }}
+                        transition={{ duration: 0.22, ease: EASE_EXPO }}
+                        className="rounded-2xl border border-line bg-surface p-3.5 shadow-xs"
+                      >
+                        <div className="flex items-center gap-3">
+                          <img
+                            src={product.image_url}
+                            alt={product.name}
+                            width={56}
+                            height={56}
+                            loading="lazy"
+                            className="h-14 w-14 shrink-0 rounded-xl border border-line object-cover"
+                          />
 
-                        <div className="min-w-0 flex-1">
-                          <p className="truncate text-sm font-semibold text-ink">
-                            {product.name}
-                          </p>
-                          <p className="mt-0.5 text-xs text-muted">
-                            {categoryMap.get(product.category_id) ?? "Loja"} ·{" "}
-                            <strong className="font-semibold text-earth">
-                              {formatPriceCents(product.price_cents)}
-                            </strong>
-                            {product.variations.length > 0
-                              ? ` · ${product.variations.length} opções`
-                              : ""}
-                          </p>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold text-ink">
+                              {product.name}
+                            </p>
+                            <p className="mt-0.5 text-xs text-muted">
+                              {categoryMap.get(product.category_id) ?? "Loja"} ·{" "}
+                              <strong className="font-semibold text-earth">
+                                {formatPriceCents(product.price_cents)}
+                              </strong>
+                              {product.variations.length > 0
+                                ? ` · ${product.variations.length} opções`
+                                : ""}
+                            </p>
+                          </div>
+
+                          {/* 1-tap availability switch with sliding thumb */}
+                          <button
+                            type="button"
+                            role="switch"
+                            aria-checked={product.is_available}
+                            aria-label={`Disponibilidade de ${product.name}`}
+                            disabled={togglingId === product.id}
+                            onClick={() => void handleToggleAvailability(product)}
+                            className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-2.5 py-1.5 text-xs font-semibold transition-colors ${
+                              product.is_available
+                                ? "border-emerald-300 bg-emerald-50 text-emerald-900"
+                                : "border-line bg-canvas text-muted"
+                            }`}
+                          >
+                            <span
+                              className={`flex h-4 w-7 items-center rounded-full p-0.5 transition-colors ${
+                                product.is_available
+                                  ? "justify-end bg-whatsapp"
+                                  : "justify-start bg-muted/35"
+                              }`}
+                              aria-hidden="true"
+                            >
+                              <motion.span
+                                layout
+                                transition={{ duration: 0.2, ease: EASE_EXPO }}
+                                className="h-3 w-3 rounded-full bg-white shadow-xs"
+                              />
+                            </span>
+                            <span>
+                              {product.is_available ? "Disponível" : "Esgotado"}
+                            </span>
+                          </button>
                         </div>
 
-                        {/* 1-tap availability switch */}
-                        <button
-                          type="button"
-                          role="switch"
-                          aria-checked={product.is_available}
-                          aria-label={`Disponibilidade de ${product.name}`}
-                          disabled={togglingId === product.id}
-                          onClick={() => void handleToggleAvailability(product)}
-                          className={`inline-flex shrink-0 items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
-                            product.is_available
-                              ? "border-emerald-300 bg-emerald-50 text-emerald-900"
-                              : "border-line bg-canvas text-muted"
-                          }`}
-                        >
-                          <span
-                            className={`h-2.5 w-2.5 rounded-full ${
-                              product.is_available ? "bg-whatsapp" : "bg-muted/50"
-                            }`}
-                            aria-hidden="true"
-                          />
-                          <span>
-                            {product.is_available ? "Disponível" : "Esgotado"}
-                          </span>
-                        </button>
-                      </div>
-
-                      <div className="mt-3 flex items-center justify-end gap-2 border-t border-line/70 pt-2.5">
-                        {isConfirming ? (
-                          <div className="flex items-center gap-2 text-xs">
-                            <span className="font-medium text-red-800">
-                              Excluir esta peça?
-                            </span>
-                            <button
-                              type="button"
-                              onClick={() => void handleDeleteProduct(product.id)}
-                              className="rounded-lg bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
-                            >
-                              Sim, excluir
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteId(null)}
-                              className="rounded-lg border border-line px-2.5 py-1 font-semibold text-muted"
-                            >
-                              Cancelar
-                            </button>
-                          </div>
-                        ) : (
-                          <>
-                            <button
-                              type="button"
-                              onClick={() => {
-                                setEditingProduct(product);
-                                setModalOpen(true);
-                              }}
-                              className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-earth hover:border-brand hover:bg-blush"
-                            >
-                              <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Editar</span>
-                            </button>
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteId(product.id)}
-                              className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-muted hover:border-red-300 hover:text-red-700"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
-                              <span>Excluir</span>
-                            </button>
-                          </>
-                        )}
-                      </div>
-                    </li>
-                  );
-                })}
+                        <div className="mt-3 flex items-center justify-end gap-2 border-t border-line/70 pt-2.5">
+                          {isConfirming ? (
+                            <div className="flex items-center gap-2 text-xs">
+                              <span className="font-medium text-red-800">
+                                Excluir esta peça?
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => void handleDeleteProduct(product.id)}
+                                className="rounded-lg bg-red-600 px-3 py-1 font-semibold text-white hover:bg-red-700"
+                              >
+                                Sim, excluir
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(null)}
+                                className="rounded-lg border border-line px-2.5 py-1 font-semibold text-muted"
+                              >
+                                Cancelar
+                              </button>
+                            </div>
+                          ) : (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingProduct(product);
+                                  setModalOpen(true);
+                                }}
+                                className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-earth hover:border-brand hover:bg-blush"
+                              >
+                                <Pencil className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Editar</span>
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(product.id)}
+                                className="inline-flex items-center gap-1 rounded-lg border border-line bg-canvas px-3 py-1.5 text-xs font-semibold text-muted hover:border-red-300 hover:text-red-700"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+                                <span>Excluir</span>
+                              </button>
+                            </>
+                          )}
+                        </div>
+                      </motion.li>
+                    );
+                  })}
+                </AnimatePresence>
               </ul>
             )}
-          </div>
+          </motion.div>
         )}
       </main>
 

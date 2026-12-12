@@ -4,21 +4,31 @@
   --font-display: "Fraunces", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
 
-  --color-canvas: oklch(0.985 0.008 350);
-  --color-surface: oklch(0.996 0.004 350);
-  --color-blush: oklch(0.955 0.025 350);
-  --color-blush-strong: oklch(0.91 0.05 350);
-  --color-line: oklch(0.9 0.02 350);
+  /* Committed Arretada Bijus palette: velvet blush canvas, warm pearl surfaces, vibrant magenta, cangaceiro cocoa */
+  --color-canvas: oklch(0.955 0.028 350);
+  --color-surface: oklch(0.992 0.008 350);
+  --color-blush: oklch(0.925 0.052 350);
+  --color-blush-strong: oklch(0.875 0.088 350);
+  --color-line: oklch(0.865 0.04 350);
 
-  --color-brand: oklch(0.58 0.24 350);
-  --color-brand-hover: oklch(0.51 0.23 350);
-  --color-earth: oklch(0.36 0.08 55);
-  --color-earth-soft: oklch(0.49 0.05 55);
-  --color-ink: oklch(0.24 0.03 45);
-  --color-muted: oklch(0.49 0.03 45);
+  --color-brand: oklch(0.57 0.245 350);
+  --color-brand-hover: oklch(0.5 0.235 350);
+  --color-brand-deep: oklch(0.43 0.21 348);
+  --color-earth: oklch(0.35 0.082 52);
+  --color-earth-soft: oklch(0.47 0.055 52);
+  --color-cocoa: oklch(0.26 0.055 48);
+  --color-gold: oklch(0.76 0.14 82);
+  --color-ink: oklch(0.23 0.032 45);
+  --color-muted: oklch(0.46 0.035 45);
 
   --color-whatsapp: oklch(0.54 0.16 150);
   --color-whatsapp-hover: oklch(0.47 0.15 150);
+}
+
+:root {
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @layer base {
@@ -34,20 +44,141 @@
     margin: 0;
     min-height: 100dvh;
     background-color: var(--color-canvas);
+    /* Warm boutique velvet-pink & sunlit-terracotta atmosphere */
+    background-image:
+      radial-gradient(62rem 36rem at 8% -4%, oklch(0.88 0.095 350 / 0.55), transparent 62%),
+      radial-gradient(48rem 32rem at 95% 14%, oklch(0.91 0.065 65 / 0.45), transparent 58%),
+      radial-gradient(54rem 34rem at 50% 102%, oklch(0.89 0.08 350 / 0.38), transparent 65%);
+    background-attachment: fixed;
   }
 }
 
-/* Modern Web Guidance: Native top-layer modal dialogs + scroll containment */
+/* Signature Arretada Hero surface */
+.arretada-hero-bg {
+  background:
+    radial-gradient(36rem 24rem at 92% 18%, oklch(0.76 0.17 20 / 0.35), transparent 60%),
+    radial-gradient(30rem 22rem at 8% 95%, oklch(0.36 0.09 50 / 0.38), transparent 60%),
+    linear-gradient(128deg, oklch(0.55 0.245 350) 0%, oklch(0.48 0.225 346) 58%, oklch(0.39 0.14 25) 100%);
+}
+
+/* Ambient float for brand seal & delicate accents */
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1.2deg);
+  }
+}
+
+@keyframes subtle-twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-gentle-float {
+    animation: gentle-float 5.2s var(--ease-out-quart) infinite;
+  }
+  .animate-twinkle {
+    animation: subtle-twinkle 3.4s ease-in-out infinite;
+  }
+  .animate-twinkle-delay {
+    animation: subtle-twinkle 3.4s ease-in-out 1.4s infinite;
+  }
+}
+
+/* Modern Web Guidance: Native top-layer modal dialogs + @starting-style + scroll containment */
+dialog {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-quint);
+  transition-behavior: allow-discrete;
+}
+
 dialog:modal {
   overscroll-behavior: contain;
   color: var(--color-ink);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-variant="center"] {
+    transform: translateY(12px) scale(0.96);
+  }
+
+  dialog[data-variant="drawer"] {
+    transform: translateY(28px);
+  }
+
+  @media (min-width: 768px) {
+    dialog[data-variant="drawer"] {
+      transform: translateX(36px);
+    }
+  }
+}
+
+dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+  transition-duration: 320ms;
+  transition-timing-function: var(--ease-out-expo);
+  transition-behavior: allow-discrete;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translate(0, 0) scale(1);
+
+    @starting-style {
+      &[data-variant="center"] {
+        transform: translateY(14px) scale(0.95);
+      }
+      &[data-variant="drawer"] {
+        transform: translateY(32px);
+      }
+      @media (min-width: 768px) {
+        &[data-variant="drawer"] {
+          transform: translateX(40px);
+        }
+      }
+    }
+  }
+}
+
 dialog::backdrop {
-  background-color: oklch(0.2 0.03 350 / 0.48);
-  backdrop-filter: blur(3px);
+  background-color: oklch(0.2 0.04 350 / 0);
+  backdrop-filter: blur(0px);
   overflow: hidden;
   overscroll-behavior: contain;
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 240ms;
+  transition-timing-function: var(--ease-out-quint);
+  transition-behavior: allow-discrete;
+}
+
+dialog[open]:where(:not([data-closing]))::backdrop {
+  background-color: oklch(0.2 0.05 350 / 0.52);
+  backdrop-filter: blur(4px);
+
+  @starting-style {
+    background-color: oklch(0.2 0.04 350 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog,
+  dialog::backdrop {
+    transition-duration: 80ms;
+  }
 }
 
 /* Modern Web Guidance: Post-interaction validation feedback */

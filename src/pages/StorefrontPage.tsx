@@ -362,16 +362,16 @@ export function StorefrontPage() {
               transition={{ duration: 0.46, delay: 0.14, ease: EASE_EXPO }}
               className="hidden shrink-0 md:flex"
             >
-              <div className="animate-gentle-float relative rounded-3xl border-2 border-dashed border-on-brand/45 bg-surface p-2.5 shadow-xl">
+              <div className="animate-gentle-float relative flex flex-col items-center justify-center rounded-3xl border-2 border-dashed border-on-brand/45 bg-surface px-5 py-4 shadow-xl">
                 <img
                   src="/logo.jpg"
                   alt={`Selo ${settings.store_name}`}
                   width={144}
                   height={144}
                   fetchPriority="high"
-                  className="h-32 w-32 rounded-2xl object-contain"
+                  className="mx-auto h-32 w-32 object-contain mix-blend-multiply"
                 />
-                <span className="mt-1.5 block text-center text-[10px] font-bold uppercase tracking-[0.16em] text-earth">
+                <span className="mt-2 block text-center text-[10px] font-bold uppercase tracking-[0.16em] text-earth">
                   Av. Barão do Paraim
                 </span>
               </div>
